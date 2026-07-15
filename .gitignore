@@ -1,0 +1,18 @@
+# Claude Code local settings
+.claude/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local working folders
+downloads/
+
+# Node / build (for when the app lands here)
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
+.vercel
