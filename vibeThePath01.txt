@@ -1,0 +1,53 @@
+
+The Path! - Location Aware Tracker 
+
+Build out a Progressive Web Application (PWA/SPA) that integrates with Geolocation Functions (GPS) 
+to track a "Conductor" as they progress during a journey to specific locations on a defined Path. The goal is to play
+an audio file for the location when the location has been reached ("Visited"). Name of the app is "The Path!"
+
+There is no set order, and the Conductor can visit any location in any order.
+
+But, have the software track each location visit. Only one visit per location.
+
+The software will consider a location "visited" when the GPS Coordinates are within 12ft of the target locations coordinates
+
+
+Automatically play an audio file (currently just a small single bell tone, but build it out to be able to configure an individual audio file for each location) when the target
+location is visited. Show the name of the location (from the Path definitions below) when visited (again, capture 
+that it has been visited, and only automatically play the audio file once). But, allow for a manual option on the screen
+to have a "Play" Button that will play the audio for that location at any time.
+
+Also have a "Reset Journey" button, to reset all the locations back to being "not visited". 
+Must make this a dialog box to confirm intention of reset.
+
+
+Path:
+------------------------------------------
+7000 Start (Back Trail):  39.40861196653777, -94.66124797065886
+7000 Pond: 39.409080322174255, -94.66165566641989
+7000 Junction 1: 39.409417972381064, -94.66167690850688
+7000 Far Away: 39.409427830208294, -94.66102939906764
+7000 Backyard: 39.408824035695694, -94.66043292481257
+7000 End (Office): 39.40838535723605, -94.66088905215155
+
+7295 Workshop: 39.40805764069599, -94.66254101520428
+7295 Front of House: 39.40790080037784, -94.66251958833729
+7295 Middle of Driveway 39.40773960301659, -94.66257033618014
+7295 Barn: 39.40762981433019, -94.66287144004764
+------------------------------------------
+
+
+Technical Specifications: 
+For local development let's use node.js as the local server
+Plain vanillia javascript PWA with Tailwind CSS components. 
+No back-end database required at this time.  
+App must be able to be executed offline, with standard pre-caching ServiceWorker entries
+App to use local.storage to capture the current state of the journey.
+
+GPS Coordinate Smoothing: Use an average based calculation for current GPS coordinate location: Have the function keep a running 
+list of the last 5 recv'd coordinates, and average each latitude and longitude separately and provide that result 
+as the current location. This will help smooth out the variance in incoming coordinates. Make the iteration count easily configurable in the code.
+
+Use Buzzer01.wav as the sound file indicator (you should find this in the projects ./audio folder)
+
+Use a dark color scheme

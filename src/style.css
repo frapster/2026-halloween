@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --color-night: #0c0908;
+  --color-bark: #1a0f0a;
+  --color-ember: #e85d04;
+  --color-flame: #f48c06;
+  --color-bone: #f2e8d5;
+  --color-mist: #9a8f7f;
+  --color-treat: #2a9d8f;
+  --color-trick: #c1121f;
+}
+
+@layer base {
+  html {
+    @apply bg-night text-bone antialiased;
+  }
+
+  body {
+    @apply min-h-dvh font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(232, 93, 4, 0.16), transparent),
+      radial-gradient(ellipse 50% 40% at 100% 100%, rgba(42, 157, 143, 0.08), transparent);
+    background-attachment: fixed;
+  }
+
+  #app {
+    @apply min-h-dvh;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes geiger {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-geiger {
+  animation: geiger 0.3s ease-in-out infinite;
+}
