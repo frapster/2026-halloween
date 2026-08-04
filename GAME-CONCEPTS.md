@@ -163,9 +163,66 @@ tap the chip to confirm the find and unlock the next clue.
 
 ---
 
+## ENVIRONMENTAL AUDIO LAYER (new — scoping)
+
+**Concept:** Not a third game. An **ambient sound layer** that runs underneath
+both Game 1 and Game 2. As a guest (or the hayride) crosses into a defined patch
+of the property, a themed sound plays automatically — no tap, no chip, just
+location. This is separate from the hunt's hot/cold Geiger sound, which is a
+*guidance* cue for one specific chip. This layer is *atmosphere* tied to zones,
+always on in the background.
+
+**Two device types (DECIDED — build both, refine scope as we go)**
+
+1. **Guest phone** — same GPS-in-browser approach already used for hot/cold.
+   While the PWA is open, the phone checks its position against a list of
+   **sound zones** and plays a zone's sound the first time (or every time) the
+   guest enters it.
+2. **Hayride device** — a phone or tablet physically mounted on the hayride
+   wagon, running the same zone-detection logic, but through the wagon's own
+   speaker instead of a personal phone speaker. Same code path as #1, different
+   hardware and audio output. **This is the priority build.**
+
+**Stretch goal (not required for first build):** fixed **sound nodes** placed
+around the property (e.g. small WiFi speakers) that a central system can trigger
+based on *where guests are*, rather than reacting to their own GPS. This needs
+network connectivity at each node (GPS-offline doesn't apply — a node doesn't
+have its own location to check, it has to be told), so it's a different
+architecture from #1 and #2: an admin-side service tracking guest positions
+(from synced GPS data) and pushing "play" commands to nodes over WiFi. Flagged
+as a **later phase**, not part of the initial build.
+
+**Sync model (DECIDED for now):** each device (guest phone, hayride device)
+reacts to its **own** GPS position independently — no central coordination
+required for the first build. The stretch-goal node system is where central,
+admin-driven control would come in later.
+
+**Reused architecture:** this layer reuses the same idea as the hunt's hot/cold
+meter — comparing a live GPS reading to a list of coordinates — just applied to
+*sound zones* (center point + radius + audio file) instead of *hunt chips*. The
+zone list can be cached offline the same way the hunt catalog is.
+
+**Open questions**
+- **Zone list:** how many sound zones, where, and what plays in each (needs a
+  property walk-through + coordinate capture).
+- **Zone size / overlap:** radius per zone; what happens if two zones overlap or
+  a guest lingers on the edge (repeat playback vs. one-time)?
+- **Playback rule:** play once per visit, once ever, or every time re-entered?
+- **Volume / autoplay:** phone browsers block audio until the user interacts with
+  the page once — need a one-time "enable sound" tap at check-in.
+- **Hayride hardware:** what device/speaker is mounted on the wagon, how is it
+  powered, how loud does it need to be outdoors?
+- **Hayride route:** is the wagon's path fixed enough to pre-map zones against
+  it, or does it vary night-to-night?
+- **Content:** who authors/sources the ambient sound clips, how many, how long.
+
+---
+
 ## Cross-cutting decisions still open
 - Suggested stack: **Next.js on Vercel + Postgres (Neon/Supabase)** for the
   sync/admin side; PWA front end. (Not locked.)
 - Timeline: party date + test-run date — TBD.
 - Guest count + total chip count to purchase — TBD.
 - Who programs the physical chips (admin should output the exact URL per chip).
+- Sound zone list + hayride hardware — see Environmental Audio Layer section
+  above.
