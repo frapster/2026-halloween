@@ -1,0 +1,21 @@
+name: zab-dev delivery
+
+# Rung 1 of the promotion ladder: every push to tot-dev applies this repo's
+# migrations to the zab-dev Supabase branch, then deploys a Vercel preview
+# aliased to the stable dev URL.
+on:
+  push:
+    branches: [tot-dev]
+
+concurrency:
+  group: zab-dev-delivery
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    uses: ./.github/workflows/deploy.yml
+    with:
+      env_name: zab-dev
+      vercel_alias: zabble-tot-dev.vercel.app
+      db_url_secret: ZAB_DEV_DB_URL
+    secrets: inherit

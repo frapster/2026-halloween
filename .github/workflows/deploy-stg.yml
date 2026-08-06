@@ -1,0 +1,22 @@
+name: zab-stg delivery
+
+# Rung 2 of the promotion ladder: every push to tot-stg (normally the merge
+# of a tot-dev -> tot-stg promotion PR) applies migrations to the zab-stg
+# Supabase branch, then deploys a Vercel preview aliased to the stable
+# staging URL.
+on:
+  push:
+    branches: [tot-stg]
+
+concurrency:
+  group: zab-stg-delivery
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    uses: ./.github/workflows/deploy.yml
+    with:
+      env_name: zab-stg
+      vercel_alias: zabble-tot-stg.vercel.app
+      db_url_secret: ZAB_STG_DB_URL
+    secrets: inherit

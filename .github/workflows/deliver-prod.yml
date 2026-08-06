@@ -1,0 +1,40 @@
+name: DB Deliver (prod)
+
+# Terminal rung. Applies this repo's migrations to the production Zabble
+# database. Never automatic: it runs only on manual dispatch from main, with
+# a typed confirmation. There is intentionally NO production Vercel deploy in
+# this repo — the zabble Vercel project's production domains (zabble.social,
+# zabble.net) belong to the Zabble app and must never be taken over from here.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "deliver-prod" to confirm applying migrations to the production Zabble database
+        required: true
+
+jobs:
+  db-migrate:
+    name: Migrations → Zabble (production)
+    runs-on: ubuntu-latest
+    environment:
+      name: zab-prod
+    env:
+      DB_URL: ${{ secrets.ZAB_PROD_DB_URL }}
+    steps:
+      - name: Gate — main only, typed confirmation
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::DB Deliver (prod) may only be dispatched from main"
+            exit 1
+          fi
+          if [ "${{ inputs.confirm }}" != "deliver-prod" ]; then
+            echo "::error::confirmation text did not match 'deliver-prod'"
+            exit 1
+          fi
+          if [ -z "$DB_URL" ]; then
+            echo "::error::secret ZAB_PROD_DB_URL is not set"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - name: Apply migrations
+        run: bash scripts/db-migrate.sh

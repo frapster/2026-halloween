@@ -1,0 +1,19 @@
+name: CI Check
+
+# Build check for PRs targeting any rung of the ladder (working branches
+# such as mkdevx / frapdevx PR into tot-dev, promotions PR up the ladder).
+on:
+  pull_request:
+    branches: [tot-dev, tot-stg, main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build

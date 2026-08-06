@@ -1,0 +1,40 @@
+name: Promote
+
+# Opens the promotion PR for the chosen rung. Merging the PR is deliberately
+# left to a human — that merge is the gate, and the resulting push to the
+# base branch is what triggers that tier's delivery workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      rung:
+        description: Which rung to promote
+        required: true
+        type: choice
+        options:
+          - "tot-dev -> tot-stg"
+          - "tot-stg -> main"
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open promotion PR
+        run: |
+          case "${{ inputs.rung }}" in
+            "tot-dev -> tot-stg") head=tot-dev; base=tot-stg ;;
+            "tot-stg -> main")    head=tot-stg; base=main ;;
+            *) echo "::error::unknown rung"; exit 1 ;;
+          esac
+          if gh pr list --repo "$GITHUB_REPOSITORY" --head "$head" --base "$base" --state open --json number --jq 'length' | grep -qv '^0$'; then
+            echo "A promotion PR from $head to $base is already open — nothing to do."
+            exit 0
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --head "$head" --base "$base" \
+            --title "Promote: $head -> $base" \
+            --body "Promotion ladder: merging this PR promotes $head to $base and triggers that tier's delivery workflow."
