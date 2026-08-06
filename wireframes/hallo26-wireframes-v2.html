@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALLO26 — Wireframes</title>
+<style>
+  :root{
+    --black:#111;
+    --ink:#333;
+    --grey1:#f6f6f6;
+    --grey2:#e6e6e6;
+    --grey3:#cfcfcf;
+    --grey4:#9a9a9a;
+    --white:#fff;
+    --r-10:10px;
+    --r-5:5px;
+    --r-3:3px;
+    --r-1:1px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--black);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- toolbar ---- */
+  .toolbar{
+    display:flex; align-items:center; gap:20px;
+    padding:16px 26px; border-bottom:1px solid var(--black);
+    flex-wrap:wrap;
+  }
+  .toolbar .title{font-weight:700; font-size:14px; margin-right:auto;}
+  .toolbar .title small{display:block; font-weight:400; font-size:10.5px; color:var(--grey4); letter-spacing:0.08em; text-transform:uppercase; margin-top:2px;}
+  .seg{display:flex; border:1px solid var(--black); border-radius:var(--r-3); overflow:hidden;}
+  .seg button{font-family:inherit; font-size:11.5px; font-weight:600; padding:7px 14px; background:var(--white); color:var(--black); border:none; border-right:1px solid var(--black); cursor:pointer;}
+  .seg button:last-child{border-right:none;}
+  .seg button.active{background:var(--black); color:var(--white);}
+
+  .subbar{
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:12px 26px; border-bottom:1px solid var(--grey3);
+    font-size:11px; color:var(--grey4);
+  }
+  .subbar .label{font-weight:700; color:var(--black); text-transform:uppercase; letter-spacing:0.06em; font-size:10px;}
+
+  .stage{padding:50px 24px 100px; display:flex; justify-content:center;}
+
+  /* ---- device frame (mobile canvas, shared) ---- */
+  .device{width:375px; height:780px; background:var(--white); border:2px solid var(--black); border-radius:var(--r-10); position:relative; overflow:hidden;}
+
+  /* ================= MODALS (Consent + Onboarding) ================= */
+  .modal-wrap{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .backdrop{position:absolute; inset:0; background:var(--grey1);}
+  .modal{position:relative; width:100%; max-width:300px; background:var(--white); border:2px solid var(--black); border-radius:var(--r-10); padding:20px 16px 16px;}
+  .modal-tag{font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--grey4); margin-bottom:8px;}
+  .modal h2{font-size:16px; margin:0 0 10px; letter-spacing:-0.01em;}
+  .modal p{font-size:11.5px; line-height:1.55; color:var(--ink); margin:0 0 8px;}
+  .modal ul{margin:0 0 16px; padding-left:16px;}
+  .modal li{font-size:11px; line-height:1.5; color:var(--ink); margin-bottom:4px;}
+  .btn-block{display:block; width:100%; text-align:center; background:var(--black); color:var(--white); font-size:12.5px; font-weight:700; padding:12px; border:none; border-radius:var(--r-3); cursor:pointer;}
+  .btn-ghost-block{display:block; width:100%; text-align:center; background:var(--white); color:var(--black); font-size:12px; font-weight:600; padding:10px; border:1px solid var(--black); border-radius:var(--r-3); cursor:pointer; margin-top:8px;}
+
+  /* step dots */
+  .steps{display:flex; gap:6px; margin-bottom:14px;}
+  .step-dot{width:6px; height:6px; border-radius:50%; background:var(--grey3);}
+  .step-dot.active{background:var(--black);}
+
+  /* onboarding: avatar + color 2-col layout */
+  .ob-cols{display:grid; grid-template-columns:1.1fr 0.9fr; gap:14px; margin-bottom:16px;}
+  .ob-col-label{font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--grey4); margin-bottom:8px;}
+  .avatar-carousel{border:1px solid var(--grey3); border-radius:var(--r-5); padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .avatar-shape{width:64px; height:64px; border:2px solid var(--black); border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .avatar-inner{width:26px; height:26px; background:var(--black); clip-path:polygon(50% 0%, 0% 100%, 100% 100%);}
+  .carousel-nav{display:flex; align-items:center; gap:10px;}
+  .car-arrow{width:20px; height:20px; border:1px solid var(--black); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; cursor:pointer;}
+  .car-dots{display:flex; gap:4px;}
+  .car-dots i{width:4px; height:4px; border-radius:50%; background:var(--grey3); display:block;}
+  .car-dots i.on{background:var(--black);}
+
+  .color-col{display:flex; flex-direction:column; gap:10px;}
+  .color-picker{border:1px solid var(--grey3); border-radius:var(--r-5); padding:10px; text-align:center;}
+  .color-swatch{width:100%; height:44px; border:1px solid var(--black); border-radius:var(--r-3); background:
+    repeating-linear-gradient(45deg, var(--grey2), var(--grey2) 4px, var(--white) 4px, var(--white) 8px);
+    margin-bottom:6px;
+  }
+  .color-dots{display:flex; justify-content:center; gap:5px;}
+  .color-dots i{width:12px; height:12px; border-radius:50%; border:1px solid var(--black); display:block; background:var(--white);}
+  .color-dots i.sel{background:var(--black);}
+
+  .settings-list{border:1px solid var(--grey3); border-radius:var(--r-5); margin-bottom:16px;}
+  .settings-row{display:flex; align-items:center; justify-content:space-between; padding:11px 12px; border-bottom:1px solid var(--grey2);}
+  .settings-row:last-child{border-bottom:none;}
+  .settings-row .txt{font-size:11.5px; font-weight:500;}
+  .switch{width:30px; height:17px; border-radius:10px; background:var(--grey3); position:relative;}
+  .switch.on{background:var(--black);}
+  .switch::after{content:""; position:absolute; top:2px; width:13px; height:13px; border-radius:50%; background:var(--white);}
+  .switch.off::after{left:2px;}
+  .switch.on::after{right:2px;}
+
+  .loc-block{border:1px dashed var(--grey4); border-radius:var(--r-5); padding:14px; text-align:center; margin-bottom:16px;}
+  .loc-pin{width:24px; height:24px; margin:0 auto 8px; border:2px solid var(--black); border-radius:50% 50% 50% 0; transform:rotate(-45deg);}
+  .loc-txt{font-size:11px; color:var(--ink); line-height:1.5;}
+
+  /* ================= GAME SURFACE ================= */
+  .gs{position:relative; width:100%; height:100%; background:var(--white);}
+  .gs-topbar{position:absolute; top:0; left:0; right:0; height:48px; display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:0 14px; z-index:5;}
+  .icon-circle{width:30px; height:30px; border:1.5px solid var(--black); border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--white);}
+  .icon-circle .dot{width:5px; height:5px; background:var(--black); border-radius:50%;}
+  .icon-circle .gear{width:14px; height:14px; border:1.5px solid var(--black); border-radius:50%; position:relative;}
+
+  .map-canvas{position:absolute; inset:0; overflow:hidden;}
+  .grid-dots{position:absolute; inset:0; background-image:radial-gradient(var(--grey3) 1px, transparent 1px); background-size:22px 22px; opacity:0.9;}
+
+  .scene-el{position:absolute; transform:translate(-50%,-50%);}
+  .shape-house{width:46px; height:46px;}
+  .shape-house .roof{width:0; height:0; border-left:26px solid transparent; border-right:26px solid transparent; border-bottom:22px solid var(--black); margin:0 -3px;}
+  .shape-house .body{width:34px; height:26px; background:var(--white); border:2px solid var(--black); margin:0 auto;}
+  .aura-ring{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; border:1px dashed var(--grey4);}
+  .path-line{position:absolute; height:2px; background:var(--grey4); transform-origin:left center;}
+  .pin-shape{width:16px; height:16px; border:2px solid var(--black); border-radius:50% 50% 50% 0; transform:rotate(-45deg) translate(-50%,-50%); background:var(--white);}
+  .node-house{width:20px; height:20px; border:2px solid var(--black); border-radius:50%; background:var(--white); display:flex; align-items:center; justify-content:center; font-size:8px;}
+  .you-are-here{width:14px; height:14px; border-radius:50%; background:var(--black); position:relative;}
+  .you-are-here::after{content:""; position:absolute; inset:-8px; border:1.5px solid var(--black); border-radius:50%; opacity:0.35;}
+  .nogo{position:absolute; border:1.5px dashed var(--black); border-radius:var(--r-3); background:repeating-linear-gradient(45deg, var(--grey2), var(--grey2) 5px, var(--white) 5px, var(--white) 10px); display:flex; align-items:center; justify-content:center;}
+  .nogo .warn{width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:12px solid var(--black);}
+  .sprite{width:16px; height:16px;}
+  .sprite .head{width:7px; height:7px; border-radius:50%; background:var(--black); margin:0 auto;}
+  .sprite .body{width:1.5px; height:9px; background:var(--black); margin:0 auto;}
+
+  .gs-footer{position:absolute; bottom:0; left:0; right:0; padding:16px 0 20px; display:flex; flex-direction:column; align-items:center; gap:10px; z-index:5;}
+  .dest-picker{display:flex; align-items:center; gap:6px; background:var(--white); border:1px solid var(--black); border-radius:var(--r-1); padding:6px 10px; font-size:10px; font-weight:600;}
+  .dest-picker .chip-line{width:12px; height:1.5px; background:var(--black);}
+  .knock-btn{width:70px; height:70px; border-radius:50%; background:var(--black); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; text-align:center; line-height:1.2; border:none; cursor:pointer;}
+
+  .map-controls{position:absolute; right:12px; bottom:110px; display:flex; flex-direction:column; gap:6px; z-index:5;}
+  .mc-btn{width:26px; height:26px; border:1px solid var(--black); border-radius:var(--r-3); background:var(--white); display:flex; align-items:center; justify-content:center; font-size:12px;}
+
+  .compass{position:absolute; left:12px; top:60px; width:26px; height:26px; border:1px solid var(--black); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;}
+
+  .state-label{position:absolute; left:12px; bottom:110px; font-size:9px; color:var(--grey4); letter-spacing:0.05em; text-transform:uppercase; max-width:120px; line-height:1.4;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="title">HALLO26<small>Wireframes — Minimalist Primitives</small></div>
+  <div class="seg" id="screenSeg">
+    <button data-scr="consent" class="active">Consent</button>
+    <button data-scr="onboarding">Onboarding</button>
+    <button data-scr="surface">Game Surface</button>
+  </div>
+</div>
+
+<div class="subbar" id="subbar"></div>
+
+<div class="stage" id="stage"></div>
+
+<script>
+const state = { screen:'consent', obStep:0, avatarIdx:0, colorSlotOpen:0, where:'home', when:'21' };
+
+document.getElementById('screenSeg').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  state.screen = b.dataset.scr;
+  document.querySelectorAll('#screenSeg button').forEach(x=>x.classList.toggle('active', x===b));
+  render();
+});
+
+function subbarHTML(){
+  if(state.screen === 'onboarding'){
+    return `<span class="label">Step</span>
+      <div class="seg">
+        <button data-step="0" class="${state.obStep===0?'active':''}">1 · Avatar &amp; Colors</button>
+        <button data-step="1" class="${state.obStep===1?'active':''}">2 · Settings</button>
+        <button data-step="2" class="${state.obStep===2?'active':''}">3 · Location</button>
+      </div>`;
+  }
+  if(state.screen === 'surface'){
+    return `<span class="label">Where</span>
+      <div class="seg" id="whereSeg">
+        <button data-where="home" class="${state.where==='home'?'active':''}">Home</button>
+        <button data-where="away" class="${state.where==='away'?'active':''}">Away</button>
+        <button data-where="property" class="${state.where==='property'?'active':''}">Property</button>
+      </div>
+      <span class="label">When</span>
+      <div class="seg" id="whenSeg">
+        <button data-when="21" class="${state.when==='21'?'active':''}">21+ days</button>
+        <button data-when="14" class="${state.when==='14'?'active':''}">14 days</button>
+        <button data-when="10" class="${state.when==='10'?'active':''}">10 days</button>
+        <button data-when="7" class="${state.when==='7'?'active':''}">7 days</button>
+        <button data-when="0" class="${state.when==='0'?'active':''}">Day of</button>
+      </div>`;
+  }
+  return `<span class="label">Rule</span> Modal is centered horizontally and vertically over the Game Surface backdrop. Single acknowledgement action, no decline path.`;
+}
+
+function bindSubbar(){
+  const stepSeg = document.querySelector('.subbar .seg[id]') || document.querySelector('.subbar .seg');
+  document.querySelectorAll('.subbar button[data-step]').forEach(b=>{
+    b.onclick = ()=>{ state.obStep = parseInt(b.dataset.step); render(); };
+  });
+  document.querySelectorAll('.subbar button[data-where]').forEach(b=>{
+    b.onclick = ()=>{ state.where = b.dataset.where; render(); };
+  });
+  document.querySelectorAll('.subbar button[data-when]').forEach(b=>{
+    b.onclick = ()=>{ state.when = b.dataset.when; render(); };
+  });
+}
+
+/* ---------------- CONSENT ---------------- */
+function consentHTML(){
+  return `
+  <div class="device">
+    <div class="gs"><div class="gs-topbar"><div class="icon-circle"><div class="gear"></div></div></div>
+      <div class="map-canvas"><div class="grid-dots"></div></div>
+    </div>
+    <div class="modal-wrap">
+      <div class="backdrop"></div>
+      <div class="modal">
+        <div class="modal-tag">Before you play</div>
+        <h2>A few things first.</h2>
+        <p>HALLO26 includes spooky surprises, mild scares, and playful grown-up humor. It's PG-13, not extreme.</p>
+        <ul>
+          <li>You'll move around the property, some of it outdoors at night.</li>
+          <li>Your device uses camera and location for gameplay only.</li>
+          <li>Using the game means you understand and accept this.</li>
+        </ul>
+        <button class="btn-block">I Understand</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- ONBOARDING ---------------- */
+function onboardingHTML(){
+  const steps = ['','',''];
+  const dots = [0,1,2].map(i=>`<span class="step-dot ${state.obStep===i?'active':''}"></span>`).join('');
+
+  let body = '';
+  if(state.obStep === 0){
+    body = `
+      <div class="ob-cols">
+        <div>
+          <div class="ob-col-label">Avatar</div>
+          <div class="avatar-carousel">
+            <div class="avatar-shape"><div class="avatar-inner"></div></div>
+            <div class="carousel-nav">
+              <div class="car-arrow">‹</div>
+              <div class="car-dots">${[0,1,2,3,4].map(i=>`<i class="${i===state.avatarIdx?'on':''}"></i>`).join('')}</div>
+              <div class="car-arrow">›</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ob-col-label">Colors</div>
+          <div class="color-col">
+            <div class="color-picker">
+              <div class="color-swatch"></div>
+              <div class="color-dots"><i class="sel"></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="color-picker">
+              <div class="color-swatch"></div>
+              <div class="color-dots"><i></i><i class="sel"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  } else if(state.obStep === 1){
+    body = `
+      <div class="settings-list">
+        <div class="settings-row"><div class="txt">Appear on results board</div><div class="switch on"></div></div>
+        <div class="settings-row"><div class="txt">Push notifications</div><div class="switch on"></div></div>
+        <div class="settings-row"><div class="txt">Sound effects</div><div class="switch on"></div></div>
+        <div class="settings-row"><div class="txt">Reduced motion</div><div class="switch off"></div></div>
+      </div>`;
+  } else {
+    body = `
+      <div class="loc-block">
+        <div class="loc-pin"></div>
+        <div class="loc-txt">We'll use your device's location once, right now, to remember where "home" is. No address is stored — just a map point.</div>
+      </div>`;
+  }
+
+  const primaryLabel = state.obStep < 2 ? 'Continue' : 'Save & Enter';
+
+  return `
+  <div class="device">
+    <div class="gs"><div class="gs-topbar"><div class="icon-circle"><div class="gear"></div></div></div>
+      <div class="map-canvas"><div class="grid-dots"></div></div>
+    </div>
+    <div class="modal-wrap">
+      <div class="backdrop"></div>
+      <div class="modal">
+        <div class="modal-tag">Set up your game</div>
+        <div class="steps">${dots}</div>
+        ${body}
+        <button class="btn-block" style="margin-top:14px;">${primaryLabel}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- GAME SURFACE ---------------- */
+function sceneElements(where, when){
+  const els = [];
+  const wn = parseInt(when);
+
+  if(where === 'home'){
+    els.push(`<div class="scene-el" style="left:50%; top:52%;">
+        <div class="aura-ring" style="width:${wn<=10?150:100}px; height:${wn<=10?150:100}px; border-style:${wn<=14?'dashed':'solid'};"></div>
+        <div class="shape-house"><div class="roof"></div><div class="body"></div></div>
+      </div>`);
+  }
+  if(where === 'away'){
+    els.push(`<div class="scene-el" style="left:20%; top:70%; width:60%;"><div class="path-line" style="width:100%; transform:rotate(-18deg);"></div></div>`);
+    els.push(`<div class="scene-el" style="left:28%; top:60%;"><div class="pin-shape"></div></div>`);
+    els.push(`<div class="scene-el" style="left:68%; top:44%;"><div class="pin-shape"></div></div>`);
+  }
+  if(where === 'property'){
+    const nodes = [[22,30],[62,22],[78,55],[38,68],[58,78]];
+    nodes.forEach((n,i)=>{
+      els.push(`<div class="scene-el" style="left:${n[0]}%; top:${n[1]}%;"><div class="node-house">${i+1}</div></div>`);
+    });
+    els.push(`<div class="scene-el" style="left:50%; top:50%;"><div class="you-are-here"></div></div>`);
+    if(wn <= 0){
+      els.push(`<div class="scene-el nogo" style="left:70%; top:75%; width:70px; height:44px; transform:translate(-50%,-50%);"><div class="warn"></div></div>`);
+    }
+  }
+
+  // sprite population by proximity — applies to home + away per spec, and property once arrived
+  let spriteCount = 0;
+  if(wn === 7) spriteCount = 3;
+  if(wn === 0) spriteCount = 7;
+  const spritePositions = [[15,20],[80,25],[65,68],[30,45],[85,80],[10,75],[45,15]];
+  for(let i=0;i<spriteCount;i++){
+    const p = spritePositions[i % spritePositions.length];
+    els.push(`<div class="scene-el sprite" style="left:${p[0]}%; top:${p[1]}%;"><div class="head"></div><div class="body"></div></div>`);
+  }
+
+  // edge scary layer at 14 days
+  let edgeLayer = '';
+  if(wn === 14){
+    edgeLayer = `<div class="scene-el" style="left:8%; top:8%;"><div class="pin-shape" style="width:10px;height:10px;"></div></div>
+                  <div class="scene-el" style="left:92%; top:12%;"><div class="pin-shape" style="width:10px;height:10px;"></div></div>
+                  <div class="scene-el" style="left:90%; top:90%;"><div class="pin-shape" style="width:10px;height:10px;"></div></div>
+                  <div class="scene-el" style="left:6%; top:88%;"><div class="pin-shape" style="width:10px;height:10px;"></div></div>`;
+  }
+
+  return els.join('') + edgeLayer;
+}
+
+function whenLabel(w){
+  return {'21':'21+ days out — happy fall baseline','14':'14 days out — scary edge elements','10':'10 days out — new map version','7':'7 days out — sprites begin appearing','0':'Day of — full invasion, all sprites active'}[w];
+}
+function whereLabel(w){
+  return {'home':'Home','away':'Away / On the Road','property':'On the Property'}[w];
+}
+
+function surfaceHTML(){
+  const showDest = state.where === 'property' && state.when === '0';
+  return `
+  <div class="device">
+    <div class="gs">
+      <div class="gs-topbar">
+        <div class="icon-circle"><div class="dot"></div></div>
+        <div class="icon-circle"><div class="gear"></div></div>
+      </div>
+      <div class="map-canvas">
+        <div class="grid-dots"></div>
+        ${sceneElements(state.where, state.when)}
+      </div>
+      ${state.where==='property' ? '<div class="compass">N</div><div class="map-controls"><div class="mc-btn">+</div><div class="mc-btn">−</div></div>' : ''}
+      <div class="state-label">${whereLabel(state.where)} · ${whenLabel(state.when)}</div>
+      <div class="gs-footer">
+        ${showDest ? '<div class="dest-picker">Next stop <div class="chip-line"></div> House 3 ▾</div>' : ''}
+        <button class="knock-btn">KNOCK<br>KNOCK</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  document.getElementById('subbar').innerHTML = subbarHTML();
+  bindSubbar();
+  const stage = document.getElementById('stage');
+  if(state.screen === 'consent') stage.innerHTML = consentHTML();
+  else if(state.screen === 'onboarding') stage.innerHTML = onboardingHTML();
+  else stage.innerHTML = surfaceHTML();
+}
+
+render();
+</script>
+</body>
+</html>
