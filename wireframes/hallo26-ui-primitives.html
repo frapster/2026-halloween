@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALLO26 — UI/UX Primitives</title>
+<style>
+  :root{
+    --black:#111;
+    --ink:#333;
+    --line:#111;
+    --grey1:#f4f4f4;
+    --grey2:#e3e3e3;
+    --grey3:#c7c7c7;
+    --grey4:#999;
+    --white:#fff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--black);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- top controls ---- */
+  .toolbar{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    padding:18px 28px;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .toolbar .title{
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.02em;
+    margin-right:auto;
+  }
+  .toolbar .title small{
+    display:block;
+    font-weight:400;
+    font-size:11px;
+    color:var(--grey4);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .seg{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .seg button{
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    padding:8px 16px;
+    background:var(--white);
+    color:var(--black);
+    border:none;
+    border-right:1px solid var(--line);
+    cursor:pointer;
+  }
+  .seg button:last-child{border-right:none;}
+  .seg button.active{background:var(--black); color:var(--white);}
+  .toggle-btn{
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    padding:8px 16px;
+    background:var(--white);
+    color:var(--black);
+    border:1px solid var(--line);
+    border-radius:6px;
+    cursor:pointer;
+  }
+  .toggle-btn.active{background:var(--black); color:var(--white);}
+
+  .legend{
+    padding:10px 28px 20px;
+    font-size:11px;
+    color:var(--grey4);
+    letter-spacing:0.02em;
+    border-bottom:1px solid var(--grey3);
+  }
+  .legend b{color:var(--black);}
+
+  /* ---- stage ---- */
+  .stage{
+    padding:50px 24px 90px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* MOBILE CONTEXT: edge-to-edge phone, no chrome */
+  .ctx-mobile .device{
+    width:375px;
+    height:780px;
+  }
+
+  /* DESKTOP CONTEXT: wide browser chrome, phone-frame modal centered */
+  .ctx-desktop .device{
+    width:960px;
+    height:640px;
+    background:var(--grey1);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .browser-chrome{
+    height:34px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    padding:0 12px;
+    gap:6px;
+  }
+  .browser-chrome .dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--grey4);}
+  .browser-chrome .urlbar{
+    flex:1;
+    height:18px;
+    margin-left:10px;
+    border:1px solid var(--grey3);
+    border-radius:4px;
+    background:var(--white);
+  }
+  .desktop-backdrop-note{
+    position:absolute; top:44px; left:12px;
+    font-size:10px; color:var(--grey4); letter-spacing:0.04em;
+  }
+  .phone-frame-wrap{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:300px;
+    height:560px;
+    background:var(--white);
+    border:2px solid var(--black);
+    box-shadow:0 0 0 6000px rgba(0,0,0,0.55);
+  }
+  .phone-frame-wrap .frame-label{
+    position:absolute;
+    bottom:-24px; left:0;
+    font-size:10px;
+    color:var(--grey4);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  /* ---- game surface ---- */
+  .game-surface{
+    width:100%; height:100%;
+    position:relative;
+    border:1px solid var(--line);
+    overflow:hidden;
+    background:var(--white);
+  }
+  .ctx-mobile .game-surface{border-width:2px;}
+
+  .gs-header{
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .gs-back{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:4px;
+  }
+  .gs-logo{
+    width:60px; height:14px;
+    background:var(--grey3);
+  }
+  .gs-body{
+    padding:20px 16px;
+  }
+  .gs-eyebrow{
+    width:90px; height:9px; background:var(--grey3); margin-bottom:10px;
+  }
+  .gs-h1{
+    width:80%; height:20px; background:var(--grey2); margin-bottom:8px;
+  }
+  .gs-h1-2{
+    width:55%; height:20px; background:var(--grey2); margin-bottom:16px;
+  }
+  .gs-block{
+    height:64px;
+    border:1px solid var(--grey3);
+    background:var(--grey1);
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    color:var(--grey4);
+    letter-spacing:0.04em;
+  }
+  .gs-footer{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    padding:14px 16px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .gs-next{
+    font-size:11px; font-weight:700; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:4px;
+  }
+  .gs-next-sub{
+    font-size:9px; color:var(--grey4); display:block; font-weight:400; margin-top:1px;
+  }
+
+  /* ---- dim state when modal open ---- */
+  .gs-dim{
+    position:absolute; inset:0;
+    background:rgba(255,255,255,0.65);
+  }
+
+  /* ---- consent modal ---- */
+  .modal-wrap{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:0 16px 16px;
+  }
+  .ctx-desktop .modal-wrap{align-items:center; padding:0 20px;}
+  .modal{
+    width:100%;
+    max-width:340px;
+    background:var(--white);
+    border:2px solid var(--black);
+    padding:22px 18px 18px;
+  }
+  .modal-tag{
+    font-size:9.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--grey4);
+    margin-bottom:8px;
+  }
+  .modal h2{
+    font-size:17px;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .modal p{
+    font-size:12px;
+    line-height:1.55;
+    color:var(--ink);
+    margin:0 0 8px;
+  }
+  .modal ul{
+    margin:0 0 16px;
+    padding-left:16px;
+  }
+  .modal li{
+    font-size:11.5px;
+    line-height:1.5;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .modal-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    background:var(--black);
+    color:var(--white);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    padding:13px;
+    border:none;
+    cursor:pointer;
+  }
+
+  /* ---- annotation callouts ---- */
+  .annot{
+    position:absolute;
+    font-size:10px;
+    color:var(--black);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    white-space:nowrap;
+  }
+  .annot .line{
+    width:22px; height:1px; background:var(--black);
+  }
+  .annot.left{flex-direction:row-reverse;}
+  .annot.left .line{order:2;}
+
+  .stage-wrap{position:relative;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="title">HALLO26<small>UI/UX Primitives — Entry &amp; Consent</small></div>
+
+  <div class="seg" id="ctxSeg">
+    <button data-ctx="mobile" class="active">Mobile</button>
+    <button data-ctx="desktop">Desktop</button>
+  </div>
+
+  <button class="toggle-btn active" id="modalToggle">Consent Modal: Shown</button>
+</div>
+
+<div class="legend">
+  <b>Rule:</b> tap CTA on invite → Game Surface loads → Consent Modal appears on top, dimming the surface. One action clears it: <b>I Understand</b>. On desktop, the whole Game Surface renders inside a fixed phone-shaped frame instead of using the full browser width.
+</div>
+
+<div class="stage" id="stage"></div>
+
+<script>
+const state = { ctx: 'mobile', modal: true };
+
+document.getElementById('ctxSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  state.ctx = btn.dataset.ctx;
+  document.querySelectorAll('#ctxSeg button').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+document.getElementById('modalToggle').addEventListener('click', (e) => {
+  state.modal = !state.modal;
+  e.target.textContent = 'Consent Modal: ' + (state.modal ? 'Shown' : 'Cleared');
+  e.target.classList.toggle('active', state.modal);
+  render();
+});
+
+function gameSurfaceHTML(){
+  return `
+    <div class="game-surface">
+      <div class="gs-header">
+        <div class="gs-back">← Back to Invite</div>
+        <div class="gs-logo"></div>
+      </div>
+      <div class="gs-body">
+        <div class="gs-eyebrow"></div>
+        <div class="gs-h1"></div>
+        <div class="gs-h1-2"></div>
+        <div class="gs-block">Game content placeholder</div>
+        <div class="gs-block">Game content placeholder</div>
+      </div>
+      <div class="gs-footer">
+        <div></div>
+        <div class="gs-next">Next: Preview your experience →
+          <span class="gs-next-sub"></span>
+        </div>
+      </div>
+      ${state.modal ? '<div class="gs-dim"></div>' : ''}
+    </div>
+  `;
+}
+
+function consentModalHTML(){
+  return `
+    <div class="modal-wrap">
+      <div class="modal">
+        <div class="modal-tag">Before you play</div>
+        <h2>A few things first.</h2>
+        <p>HALLO26 includes spooky surprises, mild scares, and playful grown-up humor. It's PG-13, not extreme.</p>
+        <ul>
+          <li>You'll move around the property, some of it outdoors at night.</li>
+          <li>Your device uses camera and location for gameplay only.</li>
+          <li>Using the game means you understand and accept this.</li>
+        </ul>
+        <button class="modal-btn" id="understandBtn">I Understand</button>
+      </div>
+    </div>
+  `;
+}
+
+function render(){
+  const stage = document.getElementById('stage');
+  stage.className = 'stage';
+  let html = '';
+
+  if(state.ctx === 'mobile'){
+    html = `
+      <div class="ctx-mobile stage-wrap">
+        <div class="device">
+          ${gameSurfaceHTML()}
+          ${state.modal ? consentModalHTML() : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    html = `
+      <div class="ctx-desktop stage-wrap">
+        <div class="device">
+          <div class="browser-chrome">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="urlbar"></div>
+          </div>
+          <div class="desktop-backdrop-note">Desktop browser window — invitation page sits behind this frame</div>
+          <div class="phone-frame-wrap">
+            ${gameSurfaceHTML()}
+            ${state.modal ? consentModalHTML() : ''}
+            <div class="frame-label">Fixed phone-shaped frame — same Game Surface as mobile</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  stage.innerHTML = html;
+
+  const btn = document.getElementById('understandBtn');
+  if(btn){
+    btn.addEventListener('click', () => {
+      state.modal = false;
+      document.getElementById('modalToggle').textContent = 'Consent Modal: Cleared';
+      document.getElementById('modalToggle').classList.remove('active');
+      render();
+    });
+  }
+}
+
+render();
+</script>
+</body>
+</html>
